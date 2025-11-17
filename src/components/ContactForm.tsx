@@ -2,8 +2,14 @@ import { useState } from "react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
-import { toast } from "sonner@2.0.3";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+import { toast } from "sonner";
 import { motion } from "motion/react";
 
 export function ContactForm() {
@@ -11,17 +17,17 @@ export function ContactForm() {
     name: "",
     phone: "",
     email: "",
-    preferredCar: ""
+    preferredCar: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.name || !formData.phone || !formData.email) {
       toast.error("Please fill in all required fields");
       return;
     }
-    
+
     // Simulate form submission
     toast.success("Thank you! We'll contact you soon.");
     setFormData({ name: "", phone: "", email: "", preferredCar: "" });
@@ -77,15 +83,19 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <Label htmlFor="preferredCar">Preferred Car</Label>
-        <Select 
-          value={formData.preferredCar} 
-          onValueChange={(value) => setFormData({ ...formData, preferredCar: value })}
+        <Select
+          value={formData.preferredCar}
+          onValueChange={(value: string): void =>
+            setFormData({ ...formData, preferredCar: value })
+          }
         >
           <SelectTrigger className="bg-input-background border-border">
             <SelectValue placeholder="Select a car model" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="Mercedes-Benz S-Class">Mercedes-Benz S-Class</SelectItem>
+            <SelectItem value="Mercedes-Benz S-Class">
+              Mercedes-Benz S-Class
+            </SelectItem>
             <SelectItem value="BMW 7 Series">BMW 7 Series</SelectItem>
             <SelectItem value="Audi A8">Audi A8</SelectItem>
             <SelectItem value="Tesla Model S">Tesla Model S</SelectItem>
@@ -96,7 +106,10 @@ export function ContactForm() {
         </Select>
       </div>
 
-      <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+      <Button
+        type="submit"
+        className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+      >
         Submit Inquiry
       </Button>
     </motion.form>
